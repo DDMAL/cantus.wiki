@@ -1,3 +1,4 @@
-[[Home|Home]]
-[[Development Journal|Development-Journal]]
-[[April|April-2021]]
+* [[Home]]
+* [[Development Journal]]
+  * 2021
+    * [[April|April-2021]]
