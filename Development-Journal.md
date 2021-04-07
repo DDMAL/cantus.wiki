@@ -1,1 +1,1 @@
-This includes most of the thought-process that results in issues and commits of the project, but that includes more information than the issues and commits of the project.
+This documents the thought-process that likely resulted in issues and commits to the project, but with information that might have been omitted from the issues and commits.
