@@ -14,7 +14,7 @@ This month marked the first time a new lab member (Kyrie B) worked through the f
 
 === Documentation added ===
 
-* A new internal wiki page covering the full deployment workflow has been created, including SSH access, the git pull process, Docker Compose operations, and common troubleshooting scenarios. [link to internal wiki page]
+* A new internal wiki page covering the full deployment workflow has been created, including SSH access, the git pull process, Docker Compose operations, and common troubleshooting scenarios. [https://wiki.internal.simssa.ca/wiki/Cantus_Ultimus_Deployment link to internal wiki page]
 * This incident surfaced that <code>DJANGO_SECRET_KEY</code> was absent from the production <code>.env</code> file and appears never to have been set. The 2021 dev journal note indicating the key was "generated when creating the container" does not reflect the current codebase, which reads the key strictly from the environment variable with no fallback. The key should be stored in the lab password manager and added to the <code>.env</code> file on all instances.
 
 === Outstanding items ===
