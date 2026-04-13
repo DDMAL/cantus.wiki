@@ -10,7 +10,10 @@ This month marked the first time a new lab member (Kyrie B) worked through the f
 * The repository lives at <code>/cantus-ultimus</code>, owned by root. All git and Docker operations must be run as root via <code>sudo -i</code>.
 * The remote is configured over HTTPS. Pushing from the server directly is not the intended workflow — changes should be merged to <code>main</code> on GitHub and pulled down to the server.
 * The <code>production-mei-files</code> submodule was found to be uninitialised on the production server. This does not affect general site functionality but will need to be addressed if MEI indexing is required.
-* Docker log rotation was never configured on this server. The nginx container log (<code>cantus-nginx-1</code>) had been accumulating since February 2021 and reached 7GB, bringing the root volume to 96% capacity. This blocked Docker image rebuilds. See [[Development Incident of April 2026]] for details.
+* Docker log rotation was never configured on this server. The nginx container log (<code>cantus-nginx-1</code>) had been accumulating since February 2021 and reached 7GB, bringing the root volume to 96% capacity. This blocked Docker image rebuilds. See [[Development Incident of April 2026]] for details. Following truncation, rebuild and reindexing completed without issue and the version update was complete.
+
+=== NginxRouter ===
+All external web traffic to lab projects passes through a shared NginxRouter which handles SSL termination and proxying. Proxy configs for each project live in /etc/nginx/sites-enabled on the NginxRouter. When changing the port a service listens on, the corresponding NginxRouter config must be updated to match. See the network and nginx details in the lab wiki for port IDs. This distinction must be preserved in docker-compose.yaml across deploys.
 
 === Documentation added ===
 
