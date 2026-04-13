@@ -10,7 +10,7 @@ This month marked the first time a new lab member (Kyrie B) worked through the f
 * The repository lives at <code>/cantus-ultimus</code>, owned by root. All git and Docker operations must be run as root via <code>sudo -i</code>.
 * The remote is configured over HTTPS. Pushing from the server directly is not the intended workflow — changes should be merged to <code>main</code> on GitHub and pulled down to the server.
 * The <code>production-mei-files</code> submodule was found to be uninitialised on the production server. This does not affect general site functionality but will need to be addressed if MEI indexing is required.
-* Docker log rotation was never configured on this server. The nginx container log (<code>cantus-nginx-1</code>) had been accumulating since February 2021 and reached 7GB, bringing the root volume to 96% capacity. This blocked Docker image rebuilds. See [[Deployment Incident of April 2026]] for details.
+* Docker log rotation was never configured on this server. The nginx container log (<code>cantus-nginx-1</code>) had been accumulating since February 2021 and reached 7GB, bringing the root volume to 96% capacity. This blocked Docker image rebuilds. See [[Development Incident of April 2026]] for details.
 
 === Documentation added ===
 
@@ -24,4 +24,4 @@ This month marked the first time a new lab member (Kyrie B) worked through the f
 * The <code>production-mei-files</code> submodule should be initialised on the production server if MEI indexing is needed.
 * The root volume (20GB) is undersized for a server that performs Docker image builds. This should be flagged to the sysadmin for review.
 
-See also: [[Deployment Incident April 2026]]
+See also: [[Development Incident of April 2026]]
