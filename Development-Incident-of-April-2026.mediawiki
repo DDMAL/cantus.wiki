@@ -1,0 +1,52 @@
+= Deployment Incident — April 2026 =
+
+== Summary ==
+
+On April 13, 2026, the Cantus Ultimus production site (<code>cantus.simssa.ca</code>) went down with a 502 Bad Gateway error. The root cause was a stale Python 3.8 Docker image for the <code>cantus-app</code> container that could not handle <code>str | int</code> union type syntax introduced when the codebase moved to Python 3.12. The container had been running on the old image for approximately two years without issue until an unexpected restart triggered the incompatibility.
+
+The site was restored the same day by rebuilding the app image against Python 3.12 and correcting two missing values in the <code>.env</code> file.
+
+== Timeline ==
+
+* <code>cantus-app-1</code> restarted for unknown reasons, exposing the Python 3.8/3.12 incompatibility and causing a 502.
+* A rebuild attempt was blocked by the root volume being at 97% capacity, primarily due to an unrotated nginx container log that had grown to 7GB since February 2021.
+* <code>docker system prune -a</code> freed 738MB — insufficient for a comfortable rebuild.
+* <code>docker builder prune</code> freed an additional 465MB of build cache, bringing available space to approximately 2.9GB (86% full).
+* The <code>cantus-app</code> image was successfully rebuilt against Python 3.12.3.
+* Two missing values were added to <code>.env</code>: <code>DEVELOPMENT=False</code> and <code>DJANGO_SECRET_KEY</code>.
+* <code>cantus-app-1</code> and <code>cantus-celery-1</code> were brought back up via <code>docker compose up -d app celery</code>.
+* nginx was restarted to re-establish routing to the new app container.
+* The site was restored and confirmed serving correctly.
+
+== Root Causes ==
+
+=== Python 3.8 image never rebuilt ===
+The <code>cantus-app</code> Docker image had not been rebuilt since the server was first provisioned approximately two years prior. In the interim, the codebase had moved to Python 3.12 syntax. The image continued running without issue until the container restarted, at which point the old image could not start the updated codebase.
+
+=== Missing .env values ===
+The production <code>.env</code> file was missing <code>DEVELOPMENT=False</code> and <code>DJANGO_SECRET_KEY</code>. The absence of <code>DJANGO_SECRET_KEY</code> appears to date from the initial server provisioning — the 2021 dev journal note stating the key was "generated when creating the container" does not reflect the current codebase, which reads the key strictly from the environment with no fallback.
+
+=== Docker log rotation not configured ===
+The nginx container log had been growing uninterrupted since February 2021 and reached 7GB, nearly filling the 20GB root volume. This was not the direct cause of the outage but blocked the rebuild attempt and required resolution first.
+
+== Resolution ==
+
+# Freed disk space via <code>docker builder prune</code>
+# Added <code>DEVELOPMENT=False</code> to <code>/cantus-ultimus/.env</code> using <code>sed</code>
+# Rebuilt the app image: <code>docker compose build app</code>
+# Added <code>DJANGO_SECRET_KEY</code> to <code>/cantus-ultimus/.env</code>
+# Brought app and celery back up: <code>docker compose up -d app celery</code>
+# Restarted nginx: <code>docker compose restart nginx</code>
+
+== Follow-up Items ==
+
+* Configure Docker log rotation on production and staging servers.
+* Store <code>DJANGO_SECRET_KEY</code> in the lab password manager and verify it is present in the <code>.env</code> file on all instances.
+* Review whether the root volume (20GB) is sufficient for a server performing Docker image builds.
+* Investigate and document the cause of the original <code>cantus-app-1</code> restart.
+* Initialise the <code>production-mei-files</code> submodule on the production server if MEI indexing is required.
+
+== See Also ==
+
+* [[April 2026]] — broader deployment workflow findings from this month
+* [[Deployment Workflow]] — internal wiki page covering the full deploy process
