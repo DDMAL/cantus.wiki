@@ -2,7 +2,7 @@
 
 == Deployment Workflow Documentation ==
 
-This month marked the first time a new lab member (Kyrie Burcheska) worked through the full deployment workflow for Cantus Ultimus on the production server. In doing so, several gaps in the existing documentation were identified and addressed.
+This month marked the first time a new lab member (Kyrie B) worked through the full deployment workflow for Cantus Ultimus on the production server. In doing so, several gaps in the existing documentation were identified and addressed.
 
 === Infrastructure findings ===
 
@@ -10,7 +10,7 @@ This month marked the first time a new lab member (Kyrie Burcheska) worked throu
 * The repository lives at <code>/cantus-ultimus</code>, owned by root. All git and Docker operations must be run as root via <code>sudo -i</code>.
 * The remote is configured over HTTPS. Pushing from the server directly is not the intended workflow — changes should be merged to <code>main</code> on GitHub and pulled down to the server.
 * The <code>production-mei-files</code> submodule was found to be uninitialised on the production server. This does not affect general site functionality but will need to be addressed if MEI indexing is required.
-* Docker log rotation was never configured on this server. The nginx container log (<code>cantus-nginx-1</code>) had been accumulating since February 2021 and reached 7GB, bringing the root volume to 96% capacity. This blocked Docker image rebuilds. See [[Deployment Incident April 2026]] for details.
+* Docker log rotation was never configured on this server. The nginx container log (<code>cantus-nginx-1</code>) had been accumulating since February 2021 and reached 7GB, bringing the root volume to 96% capacity. This blocked Docker image rebuilds. See [[Deployment Incident of April 2026]] for details.
 
 === Documentation added ===
 
