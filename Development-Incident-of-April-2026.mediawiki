@@ -49,4 +49,4 @@ The nginx container log had been growing uninterrupted since February 2021 and r
 == See Also ==
 
 * [[April 2026]] — broader deployment workflow findings from this month
-* [[Deployment Workflow]] — internal wiki page covering the full deploy process
+* [https://wiki.internal.simssa.ca/wiki/Cantus_Ultimus_Deployment Deployment Workflow] — internal wiki page covering the full deploy process
