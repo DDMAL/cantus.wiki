@@ -35,6 +35,7 @@ The nginx container log had been growing uninterrupted since February 2021 and r
 # Added <code>DEVELOPMENT=False</code> to <code>/cantus-ultimus/.env</code> using <code>sed</code>
 # Rebuilt the app image: <code>docker compose build app</code>
 # Added <code>DJANGO_SECRET_KEY</code> to <code>/cantus-ultimus/.env</code>
+# Truncated the 7GB docker file, which enabled rebuild to complete
 # Brought app and celery back up: <code>docker compose up -d app celery</code>
 # Restarted nginx: <code>docker compose restart nginx</code>
 
