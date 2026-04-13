@@ -50,3 +50,19 @@ The nginx container log had been growing uninterrupted since February 2021 and r
 
 * [[April 2026]] — broader deployment workflow findings from this month
 * [https://wiki.internal.simssa.ca/wiki/Cantus_Ultimus_Deployment Deployment Workflow] — internal wiki page covering the full deploy process
+
+
+== Postscript ==
+After the initial recovery, two additional issues surfaced during final verification:
+=== Environment variables not picked up after restart ===
+Running <code>docker compose restart app</code> after editing <code>.env</code> did not pass the new values to the running container. The container must be fully recreated to pick up environment variable changes:
+<pre>
+docker compose up -d --force-recreate app
+</pre>
+This is expected Docker Compose behaviour and is worth keeping in mind for any future <code>.env</code> changes.
+=== Database migrations not applied ===
+After the image rebuild, the production database was missing a column (<code>viewer_warning</code> on <code>cantusdata_manuscript</code>) introduced by a recent model change. This surfaced as a <code>ProgrammingError</code> in the app logs. Migrations must be applied manually after any deploy that includes model changes:
+<pre>
+docker compose exec app python manage.py migrate
+</pre>
+Following the migration, Solr began reindexing and the site was restored.
